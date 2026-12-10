@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farkle Villains · Link</title>
+<meta name="description" content="Farkle Villains: il Farkle classico contro 16 villain che barano. Scarica il gioco, giocalo nel browser o supporta lo sviluppo.">
+<meta property="og:title" content="Farkle Villains">
+<meta property="og:description" content="Lancia i dadi, sfida i villain.">
+<meta property="og:image" content="https://geppo4.github.io/WebSiteGeppo/links/preview.jpg">
+<meta name="theme-color" content="#0f1226">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1226; --panel:#181a3a; --gold:#f0c660; --gold-d:#a8700f;
+    --text:#f3ece0; --muted:#b9b2c8; --red:#d7263d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh; color:var(--text); font-family:Inter,system-ui,sans-serif;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(122,20,38,.55), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(58,22,72,.6), transparent 70%),
+      var(--bg);
+    display:flex; justify-content:center; padding:48px 20px 32px;
+  }
+  main{width:100%; max-width:440px; text-align:center}
+  .icon{
+    width:112px; height:112px; border-radius:26px; display:block; margin:0 auto 18px;
+    box-shadow:0 0 0 3px var(--gold-d), 0 0 40px rgba(240,198,96,.35);
+  }
+  h1{
+    font-family:Cinzel,serif; font-weight:900; font-size:2rem; letter-spacing:.04em;
+    color:var(--gold); text-shadow:0 3px 0 rgba(0,0,0,.45);
+  }
+  .tag{font-family:Cinzel,serif; font-weight:700; color:var(--muted); margin:6px 0 28px; letter-spacing:.03em}
+  .btn{
+    display:flex; align-items:center; gap:14px; width:100%;
+    padding:16px 18px; margin-bottom:14px; border-radius:14px;
+    background:var(--panel); border:1px solid rgba(240,198,96,.35);
+    color:var(--text); text-decoration:none; font-weight:600; font-size:1rem; text-align:left;
+    transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover,.btn:focus-visible{transform:translateY(-2px); border-color:var(--gold); box-shadow:0 6px 24px rgba(0,0,0,.35); outline:none}
+  .btn .ico{font-size:1.5rem; width:32px; text-align:center; flex-shrink:0}
+  .btn small{display:block; font-weight:400; color:var(--muted); font-size:.82rem; margin-top:2px}
+  .btn.primary{
+    background:linear-gradient(135deg,#f6d77a,#d99a22); color:#2a1606; border:none;
+    box-shadow:0 8px 28px rgba(217,154,34,.35);
+  }
+  .btn.primary small{color:#5a3a0e}
+  .btn.xmas{border-color:rgba(215,38,61,.6)}
+  footer{margin-top:26px; color:var(--muted); font-size:.8rem}
+  footer a{color:var(--gold); text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="Icona di Farkle Villains">
+  <h1>Farkle Villains</h1>
+  <p class="tag">Lancia i dadi, sfida i villain</p>
+
+  <a class="btn primary" id="play" href="https://play.google.com/store/apps/details?id=com.geppo.farklevillains&amp;referrer=utm_source%3Dlinkinbio%26utm_medium%3Dlinkpage%26utm_campaign%3Dlinks" target="_blank" rel="noopener">
+    <span class="ico">▶</span>
+    <span>Scarica su Google Play<small>Gratis · Android</small></span>
+  </a>
+
+  <a class="btn xmas" href="https://play.google.com/store/apps/details?id=com.geppo.farklevillains&amp;referrer=utm_source%3Dlinkinbio%26utm_medium%3Dlinkpage%26utm_campaign%3Dnatale" id="xmas" target="_blank" rel="noopener">
+    <span class="ico">🎄</span>
+    <span>Edizione di Natale<small>Dado e Calice natalizi, fino al 6 gennaio</small></span>
+  </a>
+
+  <a class="btn" href="https://farkle-villains.netlify.app" target="_blank" rel="noopener">
+    <span class="ico">🎲</span>
+    <span>Gioca nel browser<small>Subito, senza installare nulla</small></span>
+  </a>
+
+  <a class="btn" href="https://ko-fi.com/geppo" target="_blank" rel="noopener">
+    <span class="ico">☕</span>
+    <span>Supporta lo sviluppo<small>Offrimi un caffè su Ko-fi</small></span>
+  </a>
+
+  <a class="btn" href="../">
+    <span class="ico">🦇</span>
+    <span>Gli altri miei progetti<small>Portfolio</small></span>
+  </a>
+
+  <footer>Fatto a mano da <a href="../">Geppo Dev</a></footer>
+</main>
+
+<script>
+  // Passa a Play Store la sorgente del visitatore: es. /links/?src=instagram -> utm_source=instagram
+  (function () {
+    var src = new URLSearchParams(location.search).get('src');
+    if (!src || !/^[a-z0-9_-]{1,30}$/i.test(src)) return;
+    ['play', 'xmas'].forEach(function (id) {
+      var a = document.getElementById(id);
+      a.href = a.href.replace('utm_source%3Dlinkinbio', 'utm_source%3D' + encodeURIComponent(src));
+    });
+  })();
+
+  // Nasconde il pulsante di Natale dopo il 6 gennaio 2027
+  if (new Date() > new Date('2027-01-07T00:00:00')) {
+    var x = document.getElementById('xmas'); if (x) x.remove();
+  }
+</script>
+</body>
+</html>
