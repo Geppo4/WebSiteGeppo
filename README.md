@@ -20,7 +20,7 @@ Aprire http://127.0.0.1:4173.
 - `styles.css`: grafica responsive e preferenze di movimento ridotto.
 - `app.js`: filtri progetti, schede di dettaglio, menu mobile e feedback.
 - `links/`: pagina link-in-bio per i social (Instagram, TikTok). Il parametro `?src=` viene passato a Google Play come `utm_source`.
-- `assets/`: immagine originale di Farkle Villains, dadi realistici generati con ImageGen e favicon.
+- `assets/`: immagine della card di Farkle Villains (`farkle-villains-card.jpg`), immagine originale precedente, dadi realistici generati con ImageGen e favicon.
 - `.nojekyll`: pubblicazione diretta dei file statici su GitHub Pages.
 
 ## Pubblicazione
