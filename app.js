@@ -1,5 +1,8 @@
 (() => {
   'use strict';
+  // Link del gruppo Telegram. Si cambia solo qui, vale per tutta la pagina.
+  const TELEGRAM_URL = "https://t.me/+MxCybpdNty43ZmU0";
+  document.querySelectorAll('[data-telegram]').forEach(a => { a.href = TELEGRAM_URL; });
   const $ = (s) => document.querySelector(s);
   const menuButton = $('.menu-toggle');
   const nav = $('#main-nav');
@@ -18,7 +21,7 @@
       if (entry.isIntersecting) nav.querySelectorAll('a').forEach(a => a.classList.toggle('current', a.hash === '#' + entry.target.id));
     });
   }, { rootMargin: '-20% 0px -55% 0px', threshold: 0 });
-  document.querySelectorAll('#progetti, #chi-sono, #feedback, #social').forEach(s => observer.observe(s));
+  document.querySelectorAll('#progetti, #chi-sono, #feedback, #community, #social').forEach(s => observer.observe(s));
   const filters = document.querySelectorAll('[data-filter]');
   filters.forEach(button => button.addEventListener('click', () => {
     filters.forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button)); });
@@ -31,9 +34,9 @@
     $('.project-count').textContent = count + (count === 1 ? ' progetto da esplorare' : ' progetti da esplorare');
   }));
   const projects = {
-    farkle: { name: 'Farkle Villains', label: 'DISPONIBILE ORA / ANDROID', description: 'Il classico Farkle incontra villain con poteri speciali. Scegli quando fermarti e quando rischiare: il prossimo lancio potrebbe cambiare tutto.', points: ['Villain con poteri speciali per dare un twist a ogni partita.', 'Multiplayer locale per giocare insieme.', 'Avatar e dadi personalizzabili.', 'Classifica cloud per tenere traccia della sfida.'], note: 'Gratis da giocare, con pubblicità e pacchetti opzionali a pagamento.', image: true },
-    kickroll: { name: 'Kick & Roll', label: 'IN SVILUPPO / BROWSER E MOBILE', description: 'Il calcio da tavolo in versione digitale: dita, tattica e goal. Un progetto ispirato al classico subbuteo, reinterpretato per browser e mobile.', points: ['Lo spirito del calcio da tavolo, in un’esperienza digitale.', 'Tattica e tocchi al centro dell’idea di gioco.', 'Pensato per browser e dispositivi mobili.'], note: 'Il progetto è in sviluppo. Non è ancora disponibile e non è stata annunciata una data di uscita.' },
-    dnd: { name: 'D&D Companion', label: 'IN ARRIVO / IL PROSSIMO CAPITOLO', description: 'Un companion digitale per accompagnare le sessioni di D&D e lasciare più spazio all’avventura. Il prossimo capitolo del laboratorio Geppo Dev.', points: ['Dadi digitali per i tuoi tiri.', 'Un tavolo virtuale per le sessioni.', 'Schede personaggio a portata di mano.'], note: 'Queste sono le funzionalità previste per il progetto. Il companion non è ancora disponibile e non è stata annunciata una data di uscita.' }
+    farkle: { name: 'Farkle Villains', label: 'DISPONIBILE ORA / ANDROID', description: 'Il classico Farkle incontra 16 villain, ognuno con il suo trucco, e un boss segreto. Scegli quando fermarti e quando rischiare: il prossimo lancio potrebbe cambiare tutto.', points: ['16 villain, ognuno con il suo trucco, più un boss segreto.', 'Online 1v1 con codice invito e tornei online a 8 giocatori.', 'Multiplayer locale sullo stesso telefono.', 'Coppe e tornei, skin di dadi e bicchieri, ruota giornaliera e classifica.'], note: 'Gratis da giocare, con pubblicità e pacchetti opzionali a pagamento.', image: true },
+    kickroll: { name: 'SoccerDisk Arena', label: 'IN ARRIVO / BROWSER E MOBILE', description: 'Il calcio da tavolo in versione digitale: dita, tattica e goal. Un progetto ispirato al classico subbuteo, reinterpretato per browser e mobile.', points: ['Lo spirito del calcio da tavolo, in un’esperienza digitale.', 'Tattica e tocchi al centro dell’idea di gioco.', 'Pensato per browser e dispositivi mobili.'], note: 'Il progetto è in arrivo. Non è ancora disponibile e non è stata annunciata una data di uscita.' },
+    dnd: { name: 'Il Mondo Ricorda', label: 'IN SVILUPPO / AVVENTURA NARRATIVA', description: 'Un’avventura narrativa in cui sei tu a decidere come agire. Le tue mosse lasciano il segno, e il mondo se ne ricorda.', points: ['Azioni libere: scegli tu come affrontare ogni scena.', 'Un dado a 20 facce da tirare nei momenti decisivi.', 'Personaggi che ricordano quello che è successo.', 'Dialoghi, esplorazione e combattimenti.'], note: 'Il progetto è in sviluppo. Non è ancora disponibile e non è stata annunciata una data di uscita.' }
   };
   const dialog = $('#project-dialog');
   let dialogOpener;
@@ -59,7 +62,7 @@
   const status = $('#feedback-status');
   const sendButton = $('.send-button');
   const fallback = $('#email-fallback');
-  const names = { farkle: 'Farkle Villains', kickroll: 'Kick & Roll', dnd: 'D&D Companion', general: 'Geppo Dev' };
+  const names = { farkle: 'Farkle Villains', kickroll: 'SoccerDisk Arena', dnd: 'Il Mondo Ricorda', general: 'Geppo Dev' };
   let subjectEdited = false;
   let submitting = false;
   function currentKind() { return form.querySelector('input[name="kind"]:checked').value; }

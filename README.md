@@ -32,6 +32,10 @@ GitHub Pages pubblica dal branch `main`, cartella principale. Il sito usa percor
 Il modulo mantiene l’endpoint FormSubmit originale: `https://formsubmit.co/ajax/privacygamegeppo@gmail.com`.
 La consegna dipende dalla configurazione dell’indirizzo su FormSubmit. L’email del visitatore è facoltativa; il modulo gestisce validazione, timeout, errori e un collegamento email alternativo che conserva il messaggio. Non raccoglie lo user agent e non salva dati localmente.
 
+## Community
+
+Il link del gruppo Telegram sta in un solo punto: la costante `TELEGRAM_URL` all’inizio di `app.js`.
+
 ## Contenuti
 
 I collegamenti a Google Play e Ko-fi e le informazioni sui progetti derivano dal sito originale. I progetti non ancora disponibili sono indicati come in sviluppo o in arrivo, senza date di uscita. La hero usa una nuova immagine con dadi realistici e sfondo trasparente.
